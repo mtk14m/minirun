@@ -1,0 +1,29 @@
+# Binaires et fichiers de compilation Go
+/minirun
+/minirun.exe
+/bin/
+/dist/
+*.test
+*.exe
+*.exe~
+
+# Couverture et profils
+/coverage/
+coverage.out
+coverage.html
+*.prof
+
+# Configuration locale et secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Fichiers temporaires et système
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
