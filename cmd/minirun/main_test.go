@@ -25,7 +25,7 @@ func TestVersionLine(t *testing.T) {
 
 	for _, want := range wants {
 		if !strings.Contains(line, want) {
-			t.Errorf("want line to contain %q but contains %q", line, want)
+			t.Errorf("line contains %q but want %q", line, want)
 		}
 	}
 
