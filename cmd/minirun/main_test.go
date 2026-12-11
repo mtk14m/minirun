@@ -120,3 +120,22 @@ func TestRealMain(t *testing.T) {
 	}
 
 }
+
+type failingWriter struct{}
+
+func (failingWriter) Write(p []byte) (int, error) {
+	return 0, errors.New("write failed")
+}
+
+func TestRealMainWriteError(t *testing.T) {
+	var stderr bytes.Buffer
+	code := realMain([]string{"version"}, failingWriter{}, &stderr)
+
+	if code != 1 {
+		t.Errorf("code = %d, want 1 (stderr: %q)", code, stderr.String())
+	}
+
+	if !strings.Contains(stderr.String(), "minirun: write failed") {
+		t.Errorf("stderr = %q, want it to contains %q", stderr.String(), "minirun: write failed")
+	}
+}

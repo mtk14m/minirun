@@ -51,8 +51,11 @@ func realMain(args []string, stdout, stderr io.Writer) int {
 	switch {
 	case args[0] == "version":
 		vline := versionLine(version)
-		fmt.Fprintln(stdout, vline)
-		return 0
+		_, err := fmt.Fprintln(stdout, vline)
+		if err != nil {
+			fmt.Fprintf(stderr, "minirun: %v\n", err)
+		}
+		return exitCode(err)
 	default:
 		usage(stderr)
 		return 2

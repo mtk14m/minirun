@@ -27,3 +27,6 @@ coverage.html
 *~
 .DS_Store
 Thumbs.db
+
+#internal docs
+docs/programme-container-go.md
